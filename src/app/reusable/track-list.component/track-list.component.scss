@@ -1,0 +1,16 @@
+.active {
+  font-weight: 900;
+}
+
+.list-container {
+  height: calc(100vh - 80px);
+  overflow: auto;
+  transition: height 0.2s ease-in;
+  &.playing {
+    height: calc(100vh - 200px);
+  }
+}
+
+.icon {
+  width: 32px;
+}

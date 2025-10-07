@@ -1,0 +1,37 @@
+<div class="col-12 p-2">
+  <div class="alert alert-success">
+    <strong>Albums</strong> To view all albums click <a href="#" class="alert-link">click here</a>.
+  </div>
+
+  <div class="row">
+    @for (item of dashItemAlbums(); track $index) {
+    <div class="col-2">
+      <app-card
+        [image]="item.Thumbnail"
+        [id]="item.ID"
+        [title]="item.Name"
+        [caption]="item.Caption"
+        baseRoute="album"
+      ></app-card>
+    </div>
+    }
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Artists</strong> To view all artists click
+    <a href="#" class="alert-link">click here</a>.
+  </div>
+  <div class="row">
+    @for (item of dashItemArtists(); track $index) {
+    <div class="col-2">
+      <app-card
+        baseRoute="artist"
+        [image]="item.Thumbnail"
+        [id]="item.ID"
+        [title]="item.Name"
+        [caption]="item.Caption"
+      ></app-card>
+    </div>
+    }
+  </div>
+</div>

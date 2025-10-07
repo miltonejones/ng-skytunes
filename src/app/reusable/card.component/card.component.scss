@@ -1,0 +1,15 @@
+.card {
+  margin: 0.2rem;
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-title,
+  .card-text {
+    color: white;
+    mix-blend-mode: difference;
+  }
+}

@@ -1,0 +1,20 @@
+<div [className]="playerService.currentTrack() ? 'list-container playing' : 'list-container'">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/dash">Home</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a routerLink="/albums">Albums</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+    </ol>
+  </nav>
+
+  <app-track-list
+    [trackList]="albumTrackItems()"
+    [totalCount]="totalCount"
+    [currentPage]="1"
+    [isLoaded]="isLoaded()"
+  ></app-track-list>
+</div>

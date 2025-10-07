@@ -1,0 +1,23 @@
+<app-pagination
+  [count]="totalCount"
+  [pageSize]="pageSize"
+  [page]="currentPage"
+  [maxPages]="10"
+  (pageChange)="onPageChange($event)"
+  baseRoute="artists"
+>
+</app-pagination>
+
+<div class="photo-grid">
+  @for (item of artistGridItems(); track $index) {
+
+  <app-card
+    [image]="item.Thumbnail"
+    [id]="item.ID"
+    [title]="item.Name"
+    [caption]="item.TrackCount + ' tracks'"
+    baseRoute="artist"
+  ></app-card>
+
+  }
+</div>

@@ -1,0 +1,41 @@
+<div class="audio-player-container">
+  <div class="row">
+    <div class="col-3 panel">
+      <img [src]="currentTrack?.albumImage" [alt]="currentTrack?.Title" />
+      <div>
+        <div>{{ currentTrack?.Title }}</div>
+        <div>{{ currentTrack?.albumName }}</div>
+        <small> {{ currentTrack?.artistName }}</small>
+      </div>
+    </div>
+    <!-- <div class="col-2">
+      <button class="btn btn-primary btn-sm" (click)="togglePlayPause()" [disabled]="!audioUrl">
+        {{ isPlaying() ? '⏸' : '▶' }}
+      </button>
+
+      <span class="time-display">
+        {{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}
+      </span>
+    </div> -->
+    <div class="col-9">
+      <input
+        type="range"
+        class="form-range mt-2"
+        min="0"
+        max="100"
+        [value]="progress()"
+        (input)="seek($event)"
+        [disabled]="!audioUrl"
+      />
+      <div>
+        <button class="btn btn-primary btn-sm" (click)="togglePlayPause()" [disabled]="!audioUrl">
+          {{ isPlaying() ? '⏸' : '▶' }}
+        </button>
+
+        <span class="time-display">
+          {{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

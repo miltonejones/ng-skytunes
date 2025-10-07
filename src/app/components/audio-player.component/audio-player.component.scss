@@ -1,0 +1,46 @@
+.audio-player-container {
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+
+  position: fixed;
+  bottom: 0px;
+  transition: bottom 0.2s linear;
+  left: 0px;
+  width: 100vw;
+
+  .player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+
+    .time-display {
+      font-size: 0.875rem;
+      color: #6c757d;
+    }
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: row;
+    gap: 2;
+    align-items: flex-start;
+    justify-items: flex-start;
+  }
+
+  img {
+    max-width: 100px;
+    margin-right: 1rem;
+  }
+
+  .progress-container {
+    .progress {
+      cursor: pointer;
+    }
+
+    .form-range {
+      cursor: pointer;
+    }
+  }
+}

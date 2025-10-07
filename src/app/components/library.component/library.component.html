@@ -1,0 +1,8 @@
+<div [className]="playerService.currentTrack() ? 'list-container playing' : 'list-container'">
+  <app-track-list
+    [trackList]="libraryPageItems()"
+    [totalCount]="totalCount"
+    [currentPage]="currentPage"
+    [isLoaded]="isLoaded()"
+  ></app-track-list>
+</div>

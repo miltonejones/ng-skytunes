@@ -1,0 +1,40 @@
+@if(isLoaded) {
+
+<app-pagination
+  [count]="totalCount"
+  [pageSize]="pageSize"
+  [page]="currentPage"
+  [maxPages]="10"
+  (pageChange)="onPageChange($event)"
+>
+</app-pagination>
+}
+
+<table class="table table-striped">
+  <tbody>
+    @for (item of trackList; track $index) {
+    <tr>
+      <td class="icon">
+        <app-album-icon [src]="item.albumImage"></app-album-icon>
+      </td>
+      <td (click)="playTrack(item)">
+        <a
+          href="javascript:void(0)"
+          [class]="item.ID == playerService.currentTrack()?.ID ? 'active' : ''"
+        >
+          {{ item.Title }}
+        </a>
+      </td>
+      <td>
+        <a class="nav-link" [routerLink]="'/album/' + item.albumFk"> {{ item.albumName }}</a>
+      </td>
+      <td>
+        <a class="nav-link" [routerLink]="'/artist/' + item.artistFk"> {{ item.artistName }}</a>
+      </td>
+      <!-- <td>{{ item.artistName }}</td> -->
+      <td>{{ item.Genre }}</td>
+      <td>{{ item.trackTime | timeFormat }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
