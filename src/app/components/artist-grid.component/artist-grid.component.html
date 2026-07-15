@@ -1,10 +1,23 @@
+<!-- <app-breadcrumb [breadcrumbs]="breadcrumbs"> </app-breadcrumb> -->
+
+<!-- <select
+  #selectSort
+  name="selectSort"
+  (change)="onSortSelected(selectSort.value)"
+  [value]="sortField"
+>
+  @for (item of sortTypes; track $index) {
+  <option [value]="item.field">{{ item.label }}</option>
+  }
+</select> -->
+
 <app-pagination
   [count]="totalCount"
   [pageSize]="pageSize"
   [page]="currentPage"
   [maxPages]="10"
   (pageChange)="onPageChange($event)"
-  baseRoute="artists"
+  baseRoute="artist/grid"
 >
 </app-pagination>
 
@@ -16,7 +29,7 @@
     [id]="item.ID"
     [title]="item.Name"
     [caption]="item.TrackCount + ' tracks'"
-    baseRoute="artist"
+    baseRoute="artist/list"
   ></app-card>
 
   }

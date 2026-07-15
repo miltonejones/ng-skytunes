@@ -1,40 +1,80 @@
-@if(isLoaded) {
+@if(isLoaded) { @if (showPagination) {
 
 <app-pagination
   [count]="totalCount"
   [pageSize]="pageSize"
   [page]="currentPage"
   [maxPages]="10"
+  [baseRoute]="baseRoute"
   (pageChange)="onPageChange($event)"
 >
 </app-pagination>
-}
+} }
 
 <table class="table table-striped">
-  <tbody>
-    @for (item of trackList; track $index) {
-    <tr>
+  <tbody cdkDropList (cdkDropListDropped)="drop($event)" [cdkDropListDisabled]="disableDragDrop">
+    @for (item of curatedList(); track $index) {
+    <tr
+      cdkDrag
+      [cdkDragDisabled]="disableDragDrop"
+      [class]="item.ID == playerService.currentTrack()?.ID ? 'active' : ''"
+    >
       <td class="icon">
         <app-album-icon [src]="item.albumImage"></app-album-icon>
       </td>
-      <td (click)="playTrack(item)">
+      @if (showTrackNumbers) {
+
+      <td class="track-info icon">{{ item.trackNumber }}.</td>
+      }
+      <td (click)="playTrack(item)" class="track-main">
+        <a class="heart-info" (click)="onTrackSelected(item)">
+          {{ item.favorite ? '❤️' : '🖤' }}
+        </a>
+
         <a
           href="javascript:void(0)"
           [class]="item.ID == playerService.currentTrack()?.ID ? 'active' : ''"
         >
           {{ item.Title }}
         </a>
+        <div [class]="isTruncated() ? 'truncated' : 'track-info'">
+          <a [routerLink]="'/album/list/' + item.albumFk"> {{ item.albumName }}</a>
+          -
+          <a [routerLink]="'/artist/list/' + item.artistFk"> {{ item.artistName }}</a>
+        </div>
       </td>
-      <td>
-        <a class="nav-link" [routerLink]="'/album/' + item.albumFk"> {{ item.albumName }}</a>
+
+      <td [class]="isTruncated() ? 'truncated' : 'track-info'">
+        <a class="nav-link" [routerLink]="'/album/list/' + item.albumFk"> {{ item.albumName }}</a>
       </td>
-      <td>
-        <a class="nav-link" [routerLink]="'/artist/' + item.artistFk"> {{ item.artistName }}</a>
+      <td [class]="isTruncated() ? 'truncated' : 'track-info'">
+        <a class="nav-link" [routerLink]="'/artist/list/' + item.artistFk">
+          {{ item.artistName }}</a
+        >
       </td>
-      <!-- <td>{{ item.artistName }}</td> -->
-      <td>{{ item.Genre }}</td>
-      <td>{{ item.trackTime | timeFormat }}</td>
+      <td [class]="isTruncated() ? 'truncated' : 'track-info'">
+        <a class="nav-link" [routerLink]="'/genre/list/' + item.Genre.replace('/', '*')">
+          {{ item.Genre }}</a
+        >
+      </td>
+      <td [class]="isTruncated() ? 'truncated' : 'track-info'">
+        {{ item.trackTime | timeFormat }}
+      </td>
+
+      <td class="track-info icon">
+        <a class="nav-link" [routerLink]="'/edit/' + item.ID"> ✏️</a>
+      </td>
+      <td class="track-info icon">
+        <a (click)="onTrackSelected(item)">
+          {{ item.favorite ? '❤️' : '🖤' }}
+        </a>
+      </td>
     </tr>
     }
   </tbody>
 </table>
+
+<app-playlist-edit
+  (closeDrawer)="onTrackSelected(null)"
+  [selectedTrack]="selectedTrack"
+></app-playlist-edit>

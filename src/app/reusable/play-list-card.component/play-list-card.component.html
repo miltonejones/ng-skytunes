@@ -1,0 +1,25 @@
+@if (playListItem) {
+
+<!--   
+<div class="card-outer" (click)="gotoPage(playListItem.listKey)">
+  <div class="card-icon">
+    <img [src]="source()" [alt]="playListItem.Title" />
+  </div>
+  <div class="card-label">
+    <div class="card-title">{{ playListItem.Title }}</div>
+    <div class="card-caption">{{ playListItem.TrackCount }} tracks</div>
+  </div>
+
+
+</div>
+ -->
+
+<app-horiz-card
+  (cardClick)="gotoPage(playListItem.listKey)"
+  [title]="playListItem.Title"
+  [src]="playListItem.image"
+  [caption]="playListItem.TrackCount + ' tracks'"
+>
+</app-horiz-card>
+
+}

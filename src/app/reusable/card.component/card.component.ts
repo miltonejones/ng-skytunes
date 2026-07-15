@@ -11,8 +11,10 @@ import { environment } from '../../../environments/environment.development';
 export class CardComponent implements OnInit, OnChanges {
   @Input() title: string = 'Loading...';
   @Input() caption: string = '';
+  @Input() subcaption: string = '';
   @Input() image: string = '';
   @Input() id: number = 0;
+  @Input() key: string | null = null;
   @Input() baseRoute = '';
 
   source = signal(environment.DEFAULT_GRID_IMAGE);
@@ -40,7 +42,8 @@ export class CardComponent implements OnInit, OnChanges {
     im.src = this.image;
   }
 
-  gotoPage(id: number) {
-    this.router.navigate([this.baseRoute, id]);
+  gotoPage() {
+    const key = this.key || this.id;
+    this.router.navigate([this.baseRoute, key]);
   }
 }

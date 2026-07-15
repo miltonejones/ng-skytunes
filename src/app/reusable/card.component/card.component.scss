@@ -1,15 +1,71 @@
+:host {
+  --mui-radius: 0.5rem;
+  --mui-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --mui-shadow-2: 0 3px 6px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.16);
+  --mui-shadow-3: 0 6px 10px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.18);
+
+  --mui-bg: #fff;
+  --mui-fg: #111;
+  --mui-muted: #5f6368;
+  --mui-border: rgba(0, 0, 0, 0.08);
+  --mui-focus: #1976d2;
+}
+
 .card {
   margin: 0.2rem;
   transition: box-shadow 0.3s ease;
   cursor: pointer;
 
+  box-shadow: var(--mui-shadow-1);
+
+  /* Hover = elevation 2 */
   &:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--mui-shadow-2);
+    border-color: transparent;
+  }
+
+  /* Press = slight downshift */
+  &:active {
+    transform: translateY(1px);
+    box-shadow: var(--mui-shadow-1);
+  }
+
+  /* Keyboard focus ring */
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--mui-focus) 60%, transparent);
+    outline-offset: 2px;
+    box-shadow: var(--mui-shadow-3);
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .card-img-overlay {
+    padding: 0;
   }
 
   .card-title,
   .card-text {
+    background-color: rgba(0, 0, 0, 0.5);
     color: white;
-    mix-blend-mode: difference;
+    padding: 0 0.25rem;
+    // mix-blend-mode: difference;
+    &.bold {
+      font-weight: 900;
+    }
+  }
+
+  h4,
+  p {
+    margin-bottom: 0;
+  }
+
+  p {
+    font-size: 0.8rem;
   }
 }

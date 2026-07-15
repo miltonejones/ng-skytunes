@@ -1,14 +1,16 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { DashItem } from './models/interfaces/structures';
 import { TuneService } from './services/tune.service';
-import { DashComponent } from './components/dash.component/dash.component';
 import { PlayerService } from './services/player.service';
-import { AudioPlayerComponent } from './components/audio-player.component/audio-player.component';
+import { environment } from '../environments/environment';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, AudioPlayerComponent],
+  imports: [RouterOutlet, ReactiveFormsModule, CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -17,6 +19,12 @@ export class App implements OnInit {
   dashItemList = signal<DashItem[]>([]);
   dashItemAlbums = signal<DashItem[]>([]);
   dashItemArtists = signal<DashItem[]>([]);
+  logoURL = environment.DEFAULT_ALBUM_IMAGE;
+  searchQuery = signal('');
+  drawerOpen = signal(false);
+  fb = inject(FormBuilder);
+  searchForm!: FormGroup;
+  private router = inject(Router);
 
   playerService = inject(PlayerService);
 
@@ -24,12 +32,42 @@ export class App implements OnInit {
 
   tuneService = inject(TuneService);
 
+  onDrawerToggle() {
+    this.drawerOpen.set(!this.drawerOpen());
+  }
+
+  initializeForm() {
+    this.searchForm = this.fb.group({
+      searchQuery: [''],
+    });
+    this.execSearch();
+  }
+
+  execSearch() {
+    this.searchForm
+      .get('searchQuery')!
+      .valueChanges.pipe(debounceTime(300), distinctUntilChanged())
+      .subscribe((data) => {
+        console.log(data);
+        this.router.navigate(['search', data]);
+      });
+  }
+
   ngOnInit(): void {
+    this.initializeForm();
     this.getAllDashItems();
+  }
+
+  onTrackStopped() {
+    this.playerService.clearTrack();
   }
 
   onTrackEnded() {
     this.playerService.nextTrack();
+  }
+
+  onTrackBack() {
+    this.playerService.previousTrack();
   }
 
   getAllDashItems() {

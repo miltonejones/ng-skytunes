@@ -1,0 +1,13 @@
+<div class="photo-grid">
+  @for (item of playlistGrid$ | async; track $index) {
+
+  <app-card
+    [image]="item.image"
+    [key]="item.listKey"
+    [title]="item.Title"
+    [caption]="item.TrackCount + ' tracks'"
+    baseRoute="playlist/list"
+  ></app-card>
+
+  }
+</div>

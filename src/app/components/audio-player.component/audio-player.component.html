@@ -1,41 +1,63 @@
+<app-drawer [drawerOpen]="drawerOpen()" title="Current playlist" (drawerToggle)="onDrawerToggle()">
+  <ul class="list-group">
+    @for (item of trackList(); track $index) {
+    <li
+      [class]="
+        item.ID == playerService.currentTrack()?.ID ? 'active list-group-item' : 'list-group-item'
+      "
+      (click)="playTrack(item)"
+    >
+      {{ item.Title }}
+    </li>
+    }
+  </ul>
+</app-drawer>
+
 <div class="audio-player-container">
-  <div class="row">
-    <div class="col-3 panel">
-      <img [src]="currentTrack?.albumImage" [alt]="currentTrack?.Title" />
-      <div>
-        <div>{{ currentTrack?.Title }}</div>
-        <div>{{ currentTrack?.albumName }}</div>
-        <small> {{ currentTrack?.artistName }}</small>
-      </div>
+  <div class="info-panel">
+    <div class="album-photo">
+      <app-image
+        className="audio-image"
+        [src]="currentTrack?.albumImage"
+        [alt]="currentTrack?.Title"
+      ></app-image>
     </div>
-    <!-- <div class="col-2">
+    <div>
+      <div>{{ currentTrack?.Title }}</div>
+      <div class="small">{{ currentTrack?.albumName }}</div>
+      <small> {{ currentTrack?.artistName }}</small>
+    </div>
+  </div>
+
+  <div class="player-range">
+    <div class="mobile-title">{{ currentTrack?.Title }}</div>
+    <input
+      type="range"
+      class="form-range mt-2"
+      min="0"
+      max="100"
+      [value]="progress()"
+      (input)="seek($event)"
+      [disabled]="!audioUrl"
+    />
+
+    <div class="player-controls">
+      <button class="btn btn-primary btn-sm" (click)="playPrevious()" [disabled]="!audioUrl">
+        ⏮
+      </button>
+
       <button class="btn btn-primary btn-sm" (click)="togglePlayPause()" [disabled]="!audioUrl">
         {{ isPlaying() ? '⏸' : '▶' }}
       </button>
 
+      <button class="btn btn-primary btn-sm" (click)="playNext()" [disabled]="!audioUrl">⏭</button>
+
       <span class="time-display">
         {{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}
       </span>
-    </div> -->
-    <div class="col-9">
-      <input
-        type="range"
-        class="form-range mt-2"
-        min="0"
-        max="100"
-        [value]="progress()"
-        (input)="seek($event)"
-        [disabled]="!audioUrl"
-      />
-      <div>
-        <button class="btn btn-primary btn-sm" (click)="togglePlayPause()" [disabled]="!audioUrl">
-          {{ isPlaying() ? '⏸' : '▶' }}
-        </button>
-
-        <span class="time-display">
-          {{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}
-        </span>
-      </div>
+      <div class="spacer"></div>
+      <a href="javascript:void(0)" (click)="onDrawerToggle()"> 🎵 </a>
+      <a (click)="onPlayerStop()"> ❌ </a>
     </div>
   </div>
 </div>

@@ -1,0 +1,90 @@
+<div class="row">
+  <div class="col-3">
+    <div class="card">
+      <div class="card-body">
+        <form [formGroup]="trackEditForm">
+          <div class="row">
+            <div class="col-12">
+              <label for="Title" class="form-label">Title</label>
+              <input
+                type="text"
+                formControlName="Title"
+                class="form-control form-control-sm"
+                id="Title"
+              />
+            </div>
+            <div class="col-6">
+              <label for="Title" class="form-label">Disc Number</label>
+              <input
+                type="text"
+                formControlName="discNumber"
+                class="form-control form-control-sm"
+                id="discNumber"
+              />
+            </div>
+            <div class="col-6">
+              <label for="Title" class="form-label">Track Number</label>
+              <input
+                type="text"
+                formControlName="trackNumber"
+                class="form-control form-control-sm"
+                id="trackNumber"
+              />
+            </div>
+            <div class="col-12">
+              <label for="Title" class="form-label">Artist Name</label>
+              <input
+                type="text"
+                formControlName="artistName"
+                class="form-control form-control-sm"
+                id="artistName"
+              />
+            </div>
+            <div class="col-12">
+              <label for="Title" class="form-label">Album Name</label>
+              <input
+                type="text"
+                formControlName="albumName"
+                class="form-control form-control-sm"
+                id="albumName"
+              />
+            </div>
+            <div class="col-12">
+              <label for="Title" class="form-label">Genre</label>
+              <input
+                type="text"
+                formControlName="Genre"
+                class="form-control form-control-sm"
+                id="Genre"
+              />
+            </div>
+
+            <div class="col-6 p-2">
+              <a href="javascript:history.back()" class="btn btn-danger"> Cancel </a>
+            </div>
+            <div class="col-6 p-2">
+              <button class="btn btn-success" (click)="appleLookup()">Apple Lookup</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-9">
+    <div class="row">
+      @for (item of iTunesResults(); track $index) {
+      <div class="col-4">
+        <app-horiz-card
+          [title]="item.trackName"
+          [src]="item.artworkUrl100"
+          [caption]="item.artistName"
+          [subcaption]="item.collectionName"
+          (cardClick)="onAppleClick(item)"
+        >
+        </app-horiz-card>
+      </div>
+
+      }
+    </div>
+  </div>
+</div>

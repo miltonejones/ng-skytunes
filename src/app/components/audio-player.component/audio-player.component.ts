@@ -9,20 +9,30 @@ import {
   effect,
   OnChanges,
   SimpleChanges,
+  inject,
+  WritableSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ITrackItem } from '../../models/interfaces/structures';
+import { ImageComponent } from '../../reusable/image.component/image.component';
+import { PlayerService } from '../../services/player.service';
+import { DrawerComponent } from '../../reusable/drawer.component/drawer.component';
+import { Announcer } from '../../services/announcer';
+import { speakText } from '../../../speak';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-audio-player',
   standalone: true,
-  imports: [CommonModule],
+  imports: [ImageComponent, DrawerComponent, CommonModule],
   templateUrl: './audio-player.component.html',
   styleUrl: './audio-player.component.scss',
 })
 export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
   @Input() audioUrl: string | null = null;
   @Output() trackEnded = new EventEmitter<void>();
+  @Output() trackStopped = new EventEmitter<void>();
+  @Output() nextClicked = new EventEmitter<void>();
+  @Output() backClicked = new EventEmitter<void>();
   @Input() currentTrack: ITrackItem | null = null;
 
   private audio: HTMLAudioElement | null = null;
@@ -32,6 +42,11 @@ export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
   duration = signal<number>(0);
   progress = signal<number>(0);
 
+  drawerOpen = signal(false);
+  playerService = inject(PlayerService);
+  announcer = inject(Announcer);
+  trackList: WritableSignal<ITrackItem[]> = signal([]);
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['audioUrl'] && !changes['audioUrl'].firstChange) {
       const newUrl = changes['audioUrl'].currentValue;
@@ -39,6 +54,7 @@ export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
         this.loadAudio(newUrl);
       }
     }
+    this.trackList.set(this.playerService.playingTrackList());
   }
 
   ngOnInit(): void {
@@ -52,6 +68,10 @@ export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
 
   ngOnDestroy(): void {
     this.cleanup();
+  }
+
+  onDrawerToggle() {
+    this.drawerOpen.set(!this.drawerOpen());
   }
 
   private setupEventListeners(): void {
@@ -85,12 +105,38 @@ export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
     });
   }
 
+  turnUp(volume: number) {
+    if (!this.audio) return;
+    this.audio.volume = volume;
+  }
+
   private loadAudio(url: string): void {
     if (!this.audio) return;
+    const audio = this.audio;
 
+    const test = this.announcer
+      .getAnnouncement(this.currentTrack?.Title, this.currentTrack?.artistName)
+      .subscribe((data) => {
+        if (data?.messageContent) {
+          speakText(data.messageContent),
+            {
+              onSpeechStart: () => this.turnUp(0.3),
+              onSpeechEnd: () => this.turnUp(1),
+            };
+        }
+      });
     this.audio.src = url;
     this.audio.load();
     this.play();
+  }
+
+  playTrack(item: ITrackItem) {
+    this.playerService.playTrack(item, this.playerService.playingTrackList());
+    this.onDrawerToggle();
+  }
+
+  onPlayerStop(): void {
+    this.trackStopped.emit();
   }
 
   play(): void {
@@ -107,6 +153,14 @@ export class AudioPlayerComponent implements OnInit, OnDestroy, OnChanges {
     } else {
       this.play();
     }
+  }
+
+  playNext() {
+    this.nextClicked.emit();
+  }
+
+  playPrevious() {
+    this.backClicked.emit();
   }
 
   seek(event: Event): void {

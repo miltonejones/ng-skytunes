@@ -8,6 +8,7 @@ import { ITrackItem } from '../models/interfaces/structures';
 export class PlayerService {
   currentTrackUrl = signal<string | null>(null);
   currentTrack = signal<ITrackItem | null>(null);
+  playingTrackList = signal<ITrackItem[]>([]);
   currentTrackList = signal<ITrackItem[]>([]);
 
   playerURL(FileKey: string) {
@@ -17,22 +18,44 @@ export class PlayerService {
     return audioURL;
   }
 
-  nextTrack() {
+  findTrack(id: number) {
+    return this.currentTrackList().find((f) => f.ID == id);
+  }
+
+  setCurrentTrackList(tracks: ITrackItem[]) {
+    this.currentTrackList.set(tracks);
+  }
+
+  setTrack(trackIndex: number) {
     const id = this.currentTrack()?.ID ?? 0;
-    const trackIds = this.currentTrackList().map((f) => f.ID);
+    const trackIds = this.playingTrackList().map((f) => f.ID);
 
     const index = trackIds.indexOf(id);
 
-    const nextIndex = index + 1;
-    const nextTrackItem = this.currentTrackList()[nextIndex];
+    const nextIndex = index + trackIndex;
+    const nextTrackItem = this.playingTrackList()[nextIndex];
     if (!nextTrackItem) return;
 
-    this.playTrack(nextTrackItem, this.currentTrackList());
+    this.playTrack(nextTrackItem, this.playingTrackList());
+  }
+
+  nextTrack() {
+    this.setTrack(1);
+  }
+
+  previousTrack() {
+    this.setTrack(-1);
+  }
+
+  clearTrack() {
+    this.currentTrackUrl.set(null);
+    this.playingTrackList.set([]);
+    this.currentTrack.set(null);
   }
 
   playTrack(track: ITrackItem, tracks: ITrackItem[]) {
-    this.currentTrackUrl.set(this.playerURL(track.FileKey));
-    this.currentTrackList.set(tracks);
+    this.currentTrackUrl.set(this.playerURL(track.FileKey!));
+    this.playingTrackList.set(tracks);
     this.currentTrack.set(track);
   }
 }

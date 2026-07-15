@@ -37,7 +37,7 @@ export class AlbumGridComponent implements OnInit, OnDestroy {
 
   getCurrentAlbumPage() {
     this.tuneService.getAlbumPage(this.currentPage).subscribe((res: IAlbumListResponse) => {
-      this.albumGridItems.set(res.records);
+      this.albumGridItems.set(res.records.filter((f) => f.TrackCount > 0));
       this.totalCount = res.count;
       this.isLoaded.set(true);
     });

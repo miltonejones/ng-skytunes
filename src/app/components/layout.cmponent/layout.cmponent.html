@@ -1,0 +1,101 @@
+<nav class="navbar navbar-expand-sm bg-light">
+  <div class="container-fluid">
+    <ul class="navbar-nav">
+      <a class="navbar-brand">
+        <svg
+          viewBox="0 0 24 24"
+          width="32"
+          height="32"
+          fill="none"
+          (click)="onDrawerToggle()"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+          <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="SVGRepo_iconCarrier">
+            <path d="M4 18L20 18" stroke="#000000" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 12L20 12" stroke="#000000" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 6L20 6" stroke="#000000" stroke-width="2" stroke-linecap="round"></path>
+          </g>
+        </svg>
+
+        <img [src]="logoURL" />
+        <span class="title">SkyTunes</span>
+      </a>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/dash">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/library">Library</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/album">Albums</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/artist">Artists</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/genre">Genres</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLinkActive="active" routerLink="/playlist">Playlists</a>
+      </li>
+    </ul>
+    <div style="flex-grow: 1"></div>
+    <form [formGroup]="searchForm">
+      <input
+        type="text"
+        class="form-control form-control-sm searcher"
+        placeholder="🎵 Search music"
+        formControlName="searchQuery"
+      />
+    </form>
+    <a title="Log off" href="javascript:void(0)" (click)="onLogOff()">🔓</a>
+  </div>
+</nav>
+
+<div></div>
+
+<div
+  [className]="
+    playerService.currentTrack()
+      ? 'container-fluid list-container playing'
+      : 'container-fluid list-container'
+  "
+>
+  <router-outlet></router-outlet>
+</div>
+
+@if (playerService.currentTrackUrl()) {
+<app-audio-player
+  [audioUrl]="playerService.currentTrackUrl()"
+  (trackEnded)="onTrackEnded()"
+  (trackStopped)="onTrackStopped()"
+  (nextClicked)="onTrackEnded()"
+  (backClicked)="onTrackBack()"
+  [currentTrack]="playerService.currentTrack()"
+></app-audio-player>
+}
+
+<app-drawer [drawerOpen]="drawerOpen()" title="Navigation" (drawerToggle)="onDrawerToggle()">
+  <ul class="list-group">
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/dash">Home</a>
+    </li>
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/library">Library</a>
+    </li>
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/album">Albums</a>
+    </li>
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/artist">Artists</a>
+    </li>
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/genre">Genres</a>
+    </li>
+    <li class="list-group-item">
+      <a (click)="onDrawerToggle()" routerLinkActive="active" routerLink="/playlist">Playlists</a>
+    </li>
+  </ul>
+</app-drawer>

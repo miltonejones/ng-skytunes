@@ -1,0 +1,123 @@
+/* ---- MUI-like card look & feel ---- */
+:host {
+  --mui-radius: 0.5rem;
+  --mui-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --mui-shadow-2: 0 3px 6px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.16);
+  --mui-shadow-3: 0 6px 10px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.18);
+
+  --mui-bg: #fff;
+  --mui-fg: #111;
+  --mui-muted: #5f6368;
+  --mui-border: rgba(0, 0, 0, 0.08);
+  --mui-focus: #1976d2;
+}
+
+.card-outer {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+
+  width: 100%;
+  padding: 0.1rem;
+  margin: 0.25rem;
+
+  background: var(--mui-bg);
+  color: var(--mui-fg);
+  border-radius: var(--mui-radius);
+  border: 1px solid var(--mui-border);
+  box-shadow: var(--mui-shadow-1);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: box-shadow 160ms ease, transform 120ms ease, border-color 160ms ease,
+    background-color 160ms ease;
+
+  /* Hover = elevation 2 */
+  &:hover {
+    box-shadow: var(--mui-shadow-2);
+    border-color: transparent;
+  }
+
+  /* Press = slight downshift */
+  &:active {
+    transform: translateY(1px);
+    box-shadow: var(--mui-shadow-1);
+  }
+
+  /* Keyboard focus ring */
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--mui-focus) 60%, transparent);
+    outline-offset: 2px;
+    box-shadow: var(--mui-shadow-3);
+  }
+}
+
+/* Left image/icon block */
+.card-icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--mui-radius);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02));
+
+  @media (min-width: 640px) {
+    width: 72px;
+    height: 72px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* keep cover look like album art */
+  }
+}
+
+/* Text block */
+.card-label {
+  min-width: 0; /* enable ellipsis */
+  display: grid;
+  gap: 2px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: var(--mui-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-caption {
+  font-size: 0.85rem;
+  color: var(--mui-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Subtle hover highlight on image */
+.card-outer:hover .card-icon {
+  filter: saturate(1.06) brightness(1.02);
+}
+
+/* Compact density option (apply .dense on the host div if needed) */
+.card-outer.dense {
+  padding: 1rem;
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .card-title {
+    font-size: 0.94rem;
+  }
+  .card-caption {
+    font-size: 0.8rem;
+  }
+}

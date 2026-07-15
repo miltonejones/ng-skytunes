@@ -1,0 +1,18 @@
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    .col-4 {
+      width: 100%;
+    }
+  }
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

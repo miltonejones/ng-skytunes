@@ -1,0 +1,19 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs"> </app-breadcrumb>
+
+@if (isLoaded() && artistItem() && artistItem()?.imageLg) {
+
+<app-artist-banner
+  [artistItem]="artistItem()"
+  labelName="album"
+  [titleName]="genreId"
+  [trackCount]="totalCount || 0"
+></app-artist-banner>
+
+}
+<app-track-list
+  [trackList]="genreTrackItems()"
+  [totalCount]="totalCount"
+  [currentPage]="currentPage"
+  [isLoaded]="isLoaded()"
+  [baseRoute]="'/genre/list/' + genreId"
+></app-track-list>

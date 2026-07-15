@@ -1,0 +1,23 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-ngskytunes-dev-239d7-authRole",
+      "UnauthRoleArn": "arn:aws:iam::123823813021:role/amplify-ngskytunes-dev-239d7-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::123823813021:role/amplify-ngskytunes-dev-239d7-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-ngskytunes-dev-239d7-deployment",
+      "UnauthRoleName": "amplify-ngskytunes-dev-239d7-unauthRole",
+      "StackName": "amplify-ngskytunes-dev-239d7",
+      "StackId": "arn:aws:cloudformation:us-east-1:123823813021:stack/amplify-ngskytunes-dev-239d7/a84665f0-a35c-11f0-abf2-129d3a06c38f",
+      "AmplifyAppId": "d2p9e2q496avsm"
+    },
+    "categories": {
+      "hosting": {
+        "amplifyhosting": {
+          "appId": "d2p9e2q496avsm",
+          "type": "manual"
+        }
+      }
+    }
+  }
+}

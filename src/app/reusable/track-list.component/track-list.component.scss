@@ -1,5 +1,18 @@
-.active {
-  font-weight: 900;
+tr {
+  &.active {
+    a {
+      font-weight: 900;
+    }
+    td {
+      background-color: khaki;
+    }
+  }
+  td {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 300px;
+  }
 }
 
 .list-container {
@@ -7,10 +20,62 @@
   overflow: auto;
   transition: height 0.2s ease-in;
   &.playing {
-    height: calc(100vh - 200px);
+    height: calc(100vh - 280px);
   }
 }
 
 .icon {
   width: 32px;
+}
+
+.small {
+  font-size: 0.8rem;
+  a {
+    color: #222;
+  }
+}
+
+td {
+  &.truncated {
+    display: none;
+  }
+  div {
+    display: none;
+    &.truncated {
+      display: block;
+      a {
+        font-size: 0.8rem;
+        color: #222;
+      }
+    }
+  }
+}
+
+.heart-info {
+  text-decoration: none;
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .heart-info {
+    display: inline;
+  }
+
+  td.truncated,
+  td.track-info {
+    display: none; /* hide the td on mobile */
+  }
+  td.div.truncated div {
+    display: block; /* show the inner div version on mobile */
+  }
+  td.track-main {
+    .track-info {
+      display: block;
+      a {
+        font-size: 0.8rem;
+        color: #222;
+      }
+    }
+  }
 }

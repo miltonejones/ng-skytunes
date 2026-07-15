@@ -1,35 +1,61 @@
 <div class="col-12 p-2">
-  <div class="alert alert-success">
-    <strong>Albums</strong> To view all albums click <a href="#" class="alert-link">click here</a>.
+  <!-- <div class="alert alert-success">
+    <strong>Playists</strong> To view all playlists click
+    <a href="#" class="alert-link">click here</a>.
+  </div> -->
+
+  <div class="divider d-flex align-items-center pb-2">
+    <p class="text-center fw-bold mx-3 mb-0">Playists</p>
   </div>
 
-  <div class="row">
+  <div class="list-grid p-1">
+    @for (item of dashItemPlaylists(); track $index) {
+    <div>
+      <app-play-list-card [playListItem]="item"></app-play-list-card>
+    </div>
+    }
+  </div>
+
+  <div class="divider d-flex align-items-center pb-2">
+    <p class="text-center fw-bold mx-3 mb-0">Top Albums</p>
+  </div>
+
+  <!-- <div class="alert alert-success">
+    <strong>Albums</strong> To view all albums click <a href="#" class="alert-link">click here</a>.
+  </div> -->
+
+  <div class="photo-grid">
     @for (item of dashItemAlbums(); track $index) {
-    <div class="col-2">
+    <div>
       <app-card
         [image]="item.Thumbnail"
         [id]="item.ID"
         [title]="item.Name"
         [caption]="item.Caption"
-        baseRoute="album"
+        baseRoute="album/list"
       ></app-card>
     </div>
     }
   </div>
 
-  <div class="alert alert-success">
+  <div class="divider d-flex align-items-center pb-2">
+    <p class="text-center fw-bold mx-3 mb-0">Top Artists</p>
+  </div>
+
+  <!-- <div class="alert alert-success">
     <strong>Artists</strong> To view all artists click
     <a href="#" class="alert-link">click here</a>.
-  </div>
-  <div class="row">
+  </div> -->
+  <div class="photo-grid">
     @for (item of dashItemArtists(); track $index) {
-    <div class="col-2">
+    <div>
       <app-card
         baseRoute="artist"
         [image]="item.Thumbnail"
         [id]="item.ID"
         [title]="item.Name"
         [caption]="item.Caption"
+        baseRoute="artist/list"
       ></app-card>
     </div>
     }

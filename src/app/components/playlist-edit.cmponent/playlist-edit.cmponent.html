@@ -1,0 +1,17 @@
+<app-drawer
+  title="Manage Playlists"
+  [drawerOpen]="!!selectedTrack"
+  (drawerToggle)="onCloseDrawer()"
+>
+  <strong>"{{ selectedTrack?.Title }}"</strong>
+  <ul class="list-group">
+    @for (item of playlistList(); track $index) {
+    <li class="list-group-item">
+      {{ item.Title }}
+      <div style="flex-grow: 1"></div>
+      <a (click)="updateList(item)">{{ included(item) ? '❤️' : '🖤' }}</a>
+      <!-- {{ included(item) }} -->
+    </li>
+    }
+  </ul>
+</app-drawer>

@@ -4,7 +4,7 @@
   [page]="currentPage"
   [maxPages]="10"
   (pageChange)="onPageChange($event)"
-  baseRoute="albums"
+  baseRoute="album/grid"
 >
 </app-pagination>
 
@@ -15,8 +15,9 @@
     [image]="item.Thumbnail"
     [id]="item.ID"
     [title]="item.Name"
+    [subcaption]="item.artistName"
     [caption]="item.TrackCount + ' tracks'"
-    baseRoute="album"
+    baseRoute="album/list"
   ></app-card>
 
   }

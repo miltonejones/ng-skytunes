@@ -9,15 +9,53 @@
   left: 0px;
   width: 100vw;
 
-  .player-controls {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: row;
 
-    .time-display {
-      font-size: 0.875rem;
-      color: #6c757d;
+  .info-panel {
+    display: flex;
+    flex-direction: row;
+    width: 30vw;
+    // .album-photo {
+    //   img {
+    //     max-width: 100px;
+    //     margin-right: 1rem;
+    //   }
+    // }
+  }
+
+  .btn {
+    margin: 0.1rem;
+  }
+
+  .small {
+    font-size: 0.9rem;
+    color: #444;
+  }
+  small {
+    font-size: 0.8rem;
+    color: #555;
+  }
+
+  .player-range {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.5rem;
+
+      .time-display {
+        font-size: 0.875rem;
+        color: #6c757d;
+        white-space: nowrap;
+      }
+
+      .spacer {
+        flex-grow: 1;
+      }
     }
   }
 
@@ -29,11 +67,6 @@
     justify-items: flex-start;
   }
 
-  img {
-    max-width: 100px;
-    margin-right: 1rem;
-  }
-
   .progress-container {
     .progress {
       cursor: pointer;
@@ -43,4 +76,41 @@
       cursor: pointer;
     }
   }
+}
+
+.audio-player-container ::ng-deep .audio-image {
+  max-width: 100px;
+  margin-right: 1rem;
+}
+
+li {
+  cursor: pointer;
+}
+
+.active {
+  font-weight: 900;
+}
+
+.mobile-title {
+  display: none;
+  font-size: 0.8rem;
+}
+/* Mobile */
+@media (max-width: 768px) {
+  .audio-player-container {
+    .info-panel {
+      display: none;
+    }
+  }
+  .mobile-title {
+    display: block;
+  }
+}
+
+.list-group {
+  margin: 0.5rem;
+}
+
+a {
+  text-decoration: none;
 }

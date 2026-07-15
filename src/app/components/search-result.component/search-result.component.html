@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-4">
+    <h4>Tracks</h4>
+    <app-track-list
+      [trackList]="musicItems()"
+      [totalCount]="totalCount"
+      [currentPage]="1"
+      [isLoaded]="isLoaded()"
+      [truncated]="!0"
+    ></app-track-list>
+  </div>
+  <div class="col-4">
+    <h4>Artists</h4>
+    <div class="photo-grid">
+      @for (item of artistItems(); track $index) {
+
+      <app-card
+        [image]="item.Thumbnail"
+        [id]="item.ID"
+        [title]="item.Name"
+        [caption]="item.TrackCount + ' tracks'"
+        baseRoute="artist/list"
+      ></app-card>
+      }
+    </div>
+  </div>
+  <div class="col-4">
+    <h4>Albums</h4>
+    <div class="photo-grid">
+      @for (item of albumItems(); track $index) {
+
+      <app-card
+        [image]="item.Thumbnail"
+        [id]="item.ID"
+        [title]="item.Name"
+        [caption]="item.TrackCount + ' tracks'"
+        baseRoute="album/list"
+      ></app-card>
+      }
+    </div>
+  </div>
+</div>

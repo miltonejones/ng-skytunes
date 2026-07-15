@@ -52,3 +52,11 @@
 nav[aria-label='Page navigation'] {
   display: block !important;
 }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .page-link {
+    padding: 0.25rem !important;
+    font-size: 0.8rem !important;
+  }
+}
